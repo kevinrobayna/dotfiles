@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 set -euo pipefail
 
-# PostToolUse hook: opens a tmux split showing the plan file when Claude creates/edits one.
+# PostToolUse hook: opens a Rex split showing the plan file when Claude creates/edits one.
 
 LOG="/tmp/claude-plan-hook.log"
 
@@ -11,9 +11,9 @@ log() {
 
 log "Hook triggered"
 
-# Must be in tmux
-if [[ -z "${TMUX:-}" ]]; then
-  log "Not in tmux, exiting"
+# Must be in Rex
+if [[ -z "${REX_BLOCK:-}" ]] || ! command -v rex >/dev/null 2>&1; then
+  log "Not in Rex, exiting"
   exit 0
 fi
 
@@ -33,23 +33,21 @@ log "Extracted file_path: $file_path"
 
 log "Plan file detected: $file_path"
 
-# Check if a pane is already showing this plan file (avoid duplicates)
-plan_basename=$(basename "$file_path")
-if tmux list-panes -t "${TMUX_PANE}" -F '#{pane_pid}' 2>/dev/null | while read pid; do
-  ps -o command= -p "$pid" 2>/dev/null
-done | grep -q "plan-viewer.*$plan_basename"; then
-  log "Pane already exists for $plan_basename, exiting"
+# Skip if a pane in this session already shows this plan (avoid duplicates)
+label="plan-viewer:$(basename "$file_path")"
+if rex --timeout 2s block ls --json 2>/dev/null |
+  jq -e --arg label "$label" 'any(.blocks[]; .label == $label)' >/dev/null; then
+  log "Pane already exists for $label, exiting"
   exit 0
 fi
 
-viewer="bash -c 'clear; glow -w 0 \"$file_path\"; fswatch -o \"$file_path\" | while read; do clear; glow -w 0 \"$file_path\"; done'"
+# shellcheck disable=SC2016 # $1 expands in the viewer shell
+viewer='clear; glow -w 0 "$1"; fswatch -o "$1" | while read -r _; do clear; glow -w 0 "$1"; done'
 
-log "Opening split targeting pane: ${TMUX_PANE:-default}"
+log "Opening split next to block: $REX_BLOCK"
 
-# Open a vertical split (30% width, on the right) targeting the current pane
-tmux split-window -h -l '30%' -t "${TMUX_PANE}" "$viewer"
-
-# Return focus to the original pane (Claude Code's pane)
-tmux select-pane -t "${TMUX_PANE}"
+# Open a split (30% width, on the right) next to Claude Code's pane, keeping focus there
+rex --timeout 2s split -b "$REX_BLOCK" --ratio 30 --focus=false --label "$label" \
+  -- bash -c "$viewer" plan-viewer "$file_path" >/dev/null
 
 log "Split opened successfully"
