@@ -31,13 +31,8 @@ git -C "$main_worktree" worktree prune
 
 echo "Removed $selected"
 
-# Kill the session named after the worktree (as gwt creates it) last, since
-# it may be the session this script runs in.
-sesh_name=${selected:t}
-if [[ -n $REX_SESSION ]]; then
-  rex ls --json |
-    jq -r --arg label "$sesh_name" '.sessions[] | select(.label == $label) | .session_id' |
-    xargs rex kill 2>/dev/null || true
-else
-  tmux kill-session -t "$sesh_name" 2>/dev/null || true
-fi
+# Kill the Rex session named after the worktree (as gwt creates it) last,
+# since it may be the session this script runs in.
+rex ls --json |
+  jq -r --arg label "${selected:t}" '.sessions[] | select(.label == $label) | .session_id' |
+  xargs rex kill 2>/dev/null || true

@@ -45,9 +45,5 @@ else
     || git worktree add "$worktree_path" "origin/$base_branch"
 fi
 
-# Open a session for the worktree and switch to it
-if [[ -n $REX_SESSION ]]; then
-  "${0:A:h}/rex-open-session" "$worktree_path"
-else
-  sesh connect "$worktree_path"   # creates a tmux session and switches to it
-fi
+# Open a Rex session for the worktree and switch to it
+"${0:A:h}/rex-open-session" "$worktree_path"
