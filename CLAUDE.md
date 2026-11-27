@@ -21,7 +21,7 @@ Lint task scripts with `shellcheck mise-tasks/*`.
 
 ### mise vs Homebrew
 
-CLI tools go in `config/.config/mise/config.toml`. The Brewfile holds only what mise can't manage: zsh/bash/tmux, stow, services, libraries/compilers, casks, fonts, and btop/fastfetch, whose aqua packages don't work on macOS (see Brewfile comments).
+CLI tools go in `config/.config/mise/config.toml`. The Brewfile holds only what mise can't manage: zsh/bash, stow, services, libraries/compilers, casks, fonts, and btop/fastfetch, whose aqua packages don't work on macOS (see Brewfile comments).
 
 Sigstore is blocked on the work network, so the work laptop's untracked `~/.zshrc.work` sets `MISE_*` env vars that turn off mise's provenance checks (attestations, cosign, SLSA). Attestation failures elsewhere are a real signal, not this.
 
@@ -30,7 +30,7 @@ Sigstore is blocked on the work network, so the work laptop's untracked `~/.zshr
 ### Symlink Strategy (GNU Stow)
 
 Three stow packages are used in `mise-tasks/link`:
-- `config/` - stowed to `$HOME` (contains `.config/` subtree: nvim, zsh, tmux, rex, git, bat, btop, htop, lf, starship)
+- `config/` - stowed to `$HOME` (contains `.config/` subtree: nvim, zsh, rex, git, bat, btop, htop, lf, starship)
 - `gitconfig/` - stowed to `$HOME` with `--dotfiles` flag (files prefixed `dot-` become `.` files)
 - `claude/` - stowed to `$HOME` with `--dotfiles` flag (Claude Code config at `dot-claude/`)
 
@@ -44,10 +44,9 @@ Manual symlinks (not stow-managed):
 - `config/.config/nvim/` - Neovim config using LazyVim. Entry point: `init.lua` → `lua/config/lazy.lua`. Plugins in `lua/plugins/`.
 - `config/.config/zsh/` - Shell config: `exports.zsh` (env vars, tool inits) and `aliases.zsh`
 - `~/.zshrc.work` - Optional, untracked work-only zsh config (like `~/.secrets`), sourced last by `.zshrc` if present
-- `config/.config/tmux/tmux.conf` - Tmux configuration
-- `config/.config/rex/init.lua` - Rex terminal multiplexer config (key bindings migrated from tmux and Ghostty)
+- `config/.config/rex/init.lua` - Rex terminal multiplexer config (key bindings, sessionizer, popups)
 - `config/.config/git/` - Git config (hooks, attributes, ignore patterns)
-- `bin/` - Custom scripts: `gwt` (git worktree helper), `gwt-rm`, `tmux-sessionizer`, `rex-sessionizer` (Rex version, opened by ctrl+w from `init.lua`), `rex-open-session` (open or create the Rex session for a directory; used by `gwt` and `rex-sessionizer`)
+- `bin/` - Custom scripts: `gwt` (git worktree helper, opens a Rex session), `gwt-rm`, `rex-sessionizer` (opened by ctrl+w from `init.lua`), `rex-open-session` (open or create the Rex session for a directory; used by `gwt` and `rex-sessionizer`)
 - `blink/` - Blink Shell (iOS) theme
 - `Brewfile` - All Homebrew dependencies
 

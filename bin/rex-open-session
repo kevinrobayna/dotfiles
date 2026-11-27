@@ -1,6 +1,6 @@
 #!/usr/bin/env zsh
 # Switch Rex to the session named after DIR, creating it in DIR first if
-# there is none. The Rex counterpart of `sesh connect DIR`.
+# there is none.
 #
 #   rex-open-session DIR
 #

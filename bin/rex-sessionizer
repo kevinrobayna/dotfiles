@@ -1,5 +1,5 @@
 #!/usr/bin/env zsh
-# Rex counterpart of tmux-sessionizer: pick an open Rex session or a project
+# Pick an open Rex session or a project
 # directory; a directory gets a session named after it (reused if it exists).
 #
 #   rex-sessionizer          pick interactively and switch to the result

@@ -30,7 +30,6 @@ plug "$HOME/.config/zsh/aliases.zsh"
 bindkey '^ ' autosuggest-accept
 
 # But still use emacs-style zsh bindings
-# https://superuser.com/questions/403355/how-do-i-get-searching-through-my-command-history-working-with-tmux-and-zshell
 bindkey -e
 
 export PATH="/Library/TeX/texbin:$HOME/.local/bin":$PATH

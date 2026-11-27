@@ -1,6 +1,6 @@
 # dotfiles
 
-Personal macOS dotfiles managed with [GNU Stow](https://www.gnu.org/software/stow/) and [mise](https://mise.jdx.dev). Configs for Neovim, zsh, tmux, git, and more, plus opinionated macOS defaults. mise installs the language runtimes and CLI tools; Homebrew covers only what mise can't (zsh, tmux, services, libraries, casks and fonts).
+Personal macOS dotfiles managed with [GNU Stow](https://www.gnu.org/software/stow/) and [mise](https://mise.jdx.dev). Configs for Neovim, zsh, Rex, git, and more, plus opinionated macOS defaults. mise installs the language runtimes and CLI tools; Homebrew covers only what mise can't (zsh, services, libraries, casks and fonts).
 
 ![dotfiles image](./setup.png)
 
@@ -48,8 +48,6 @@ Personal macOS dotfiles managed with [GNU Stow](https://www.gnu.org/software/sto
    It asks for your password a few times (`/etc/shells`, `chsh`, `tlmgr`), and
    it is safe to re-run.
 
-4. Open a new terminal, start tmux, and press `prefix + I` to install the tmux plugins.
-
 ## Tasks
 
 Every setup step is a [mise file task](https://mise.jdx.dev/tasks/file-tasks.html) in `mise-tasks/`. Run `mise tasks` to list them, or run any one on its own:
@@ -62,7 +60,6 @@ mise run shell       # Set Homebrew zsh as the default shell
 mise run macos       # Apply macOS system defaults
 mise run tools       # Install runtimes and CLI tools from the mise config
 mise run extras      # nvim python/perl providers, LaTeX packages
-mise run tmux        # Install the tmux plugin manager
 mise run docker      # Docker CLI: Homebrew plugins (buildx), Keychain logins
 mise run update      # Upgrade mise, its tools and Homebrew packages, then brew-cleanup
 mise run brew-cleanup  # Uninstall formulae, casks and taps not in the Brewfiles
@@ -78,7 +75,7 @@ To add a CLI tool, add it to `config/.config/mise/config.toml` (not the Brewfile
 
 **Editor** — [Neovim](https://neovim.io) with [LazyVim](https://www.lazyvim.org) framework, language servers, treesitter, formatters, and git integration
 
-**Terminal** — [Ghostty](https://ghostty.org) and [tmux](https://github.com/tmux/tmux) with custom keybindings and status line
+**Terminal** — [Ghostty](https://ghostty.org) and the Rex terminal multiplexer with custom keybindings
 
 **Git** — [delta](https://github.com/dandavison/delta) for diffs, [lazygit](https://github.com/jesseduffield/lazygit) TUI, GPG commit signing, custom hooks
 
@@ -92,18 +89,19 @@ Scripts in `bin/` are added to `$PATH`:
 
 | Script | Description |
 |--------|-------------|
-| `gwt` | Create a git worktree with interactive branch selection, opens in tmux |
-| `gwt-rm` | Remove git worktrees and their associated tmux or Rex sessions |
+| `gwt` | Create a git worktree with interactive branch selection, opens it in a Rex session |
+| `gwt-rm` | Remove git worktrees and their associated Rex sessions |
 | `gh-review` | List GitHub PRs requesting your review (direct + team) |
 | `gh-reviewers` | Interactively add reviewers to a GitHub PR |
-| `tmux-sessionizer` | Fuzzy-pick a project and open/attach a tmux session |
+| `rex-sessionizer` | Fuzzy-pick an open Rex session or a project and switch to it |
+| `rex-open-session` | Open or create the Rex session for a directory |
 
 ## Architecture
 
 Configs are symlinked into `$HOME` using GNU Stow with three packages:
 
 ```
-config/          -> $HOME          (contains .config/ subtree: nvim, zsh, tmux, git, etc.)
+config/          -> $HOME          (contains .config/ subtree: nvim, zsh, rex, git, etc.)
 gitconfig/       -> $HOME          (--dotfiles flag: dot-gitconfig becomes .gitconfig)
 claude/          -> $HOME          (--dotfiles flag: dot-claude/ becomes .claude/)
 ```

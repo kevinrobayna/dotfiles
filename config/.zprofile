@@ -15,7 +15,7 @@ fi
 
 # `brew shellenv` exports FPATH, which freezes the zsh binary's version-pinned
 # Cellar functions path (e.g. .../Cellar/zsh/5.9/...) into the environment.
-# After `brew upgrade zsh`, long-lived processes such as the tmux server keep
+# After `brew upgrade zsh`, long-lived processes such as the Rex server keep
 # injecting the now-deleted path into new shells, so add-zsh-hook, compinit,
 # is-at-least, colors, bashcompinit, etc. fail to load. The
 # $(brew --prefix)/share/zsh/functions symlink always tracks the current zsh

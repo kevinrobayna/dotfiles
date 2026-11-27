@@ -4,13 +4,11 @@ alias ld="lazydocker"
 # Override zap-zsh/exa: its bare `--icons` swallows the next arg as its value (e.g. `ls ~/dev`)
 alias ls="eza --group-directories-first --icons=auto"
 
-# Create tmux session for dev folders, also cd into them, similar to autojump
-alias t="~/personal/dotfiles/bin/tmux-sessionizer"
-# Close all tmux sessions except current
-alias tc="tmux kill-session -a"
-# Create a git worktree and open it in a new tmux session
+# Pick an open Rex session or a project folder and switch to it
+alias t="~/personal/dotfiles/bin/rex-sessionizer"
+# Create a git worktree and open it in a new Rex session
 alias gwt="~/personal/dotfiles/bin/gwt"
-# Remove git worktrees and their tmux sessions
+# Remove git worktrees and their Rex sessions
 alias gwt-rm="~/personal/dotfiles/bin/gwt-rm"
 # Add reviewers to a GitHub PR
 alias gh-review="~/personal/dotfiles/bin/gh-reviewers"

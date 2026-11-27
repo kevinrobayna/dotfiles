@@ -1,5 +1,5 @@
 # CLI tools live in config/.config/mise/config.toml. Homebrew is for what mise
-# can't manage: zsh/bash/tmux, services, libraries, compilers, casks and fonts.
+# can't manage: zsh/bash, services, libraries, compilers, casks and fonts.
 
 # Packages from the third-party taps below must be trusted before Homebrew will
 # load them; the `homebrew` mise task does that before running `brew bundle`.
@@ -32,8 +32,6 @@ brew "zsh"
 brew "zsh-completions"
 # Up-to-date bash (macOS ships 3.2)
 brew "bash"
-# Terminal multiplexer
-brew "tmux"
 # Symlink farm manager used to install these dotfiles
 brew "stow"
 # Cross-platform file change monitor

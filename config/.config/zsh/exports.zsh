@@ -67,9 +67,6 @@ export FZF_DEFAULT_OPTS="\
   --border=none 
 "
 
-# Tmux Stuff
-export PATH=$HOME/.config/tmux/plugins/t-smart-tmux-session-manager/bin:$PATH
-
 # Kubernetes Stuff
 export PATH="${KREW_ROOT:-$HOME/.krew}/bin:$PATH"
 
