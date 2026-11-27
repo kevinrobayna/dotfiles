@@ -19,6 +19,30 @@ return {
         hidden = true,
         sources = {
           files = { hidden = true },
+          -- The sidebar's hidden layout windows make `wincmd` succeed, so
+          -- navigating out of it never reaches Rex. Go to Rex directly.
+          explorer = {
+            actions = {
+              rex_left = function()
+                require("config.rex").focus_pane("left")
+              end,
+              rex_down = function()
+                require("config.rex").focus_pane("down")
+              end,
+              rex_up = function()
+                require("config.rex").focus_pane("up")
+              end,
+            },
+            win = {
+              list = {
+                keys = {
+                  ["<c-h>"] = "rex_left",
+                  ["<c-j>"] = "rex_down",
+                  ["<c-k>"] = "rex_up",
+                },
+              },
+            },
+          },
         },
       },
       image = {},

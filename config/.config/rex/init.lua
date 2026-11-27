@@ -75,6 +75,34 @@ rex.action{
   end,
 }
 
+-- ctrl+h/j/k/l moves between nvim splits and Rex panes, like
+-- vim-tmux-navigator: in vim the key goes to the editor, which hands focus
+-- back with `rex focus` at its edge (nvim lua/config/rex.lua); elsewhere it
+-- focuses the neighbouring pane.
+local vim_programs = { nvim = true, vim = true }
+local ctrl_key_codes = { left = 104, down = 106, up = 107, right = 108 } -- h j k l
+
+rex.action{
+  name  = "navigate",
+  title = "Navigate Panes and Vim Splits",
+  args  = { direction = "string" },
+  run   = function(ctx, args)
+    local code = ctrl_key_codes[args.direction]
+    if code == nil then error("unknown direction: " .. tostring(args.direction), 0) end
+    local p = ctx.block_id and rex.block.call(terminal, "process", { block_id = ctx.block_id })
+    if p and p.foreground and vim_programs[p.foreground.name] then
+      -- ctrl+<key> in the kitty keyboard protocol's CSI u form, which nvim reads
+      -- whether or not it turned the protocol on.
+      local data = string.format("\27[%d;5u", code)
+      local _, err = rex.block.call(terminal, "write", { block_id = ctx.block_id, data = data })
+      if err ~= nil then error(err, 0) end
+      return
+    end
+    local _, err = rex.session.focus_direction{ direction = args.direction }
+    if err ~= nil then error(err, 0) end
+  end,
+}
+
 -- Pick a session or project directory (bin/rex-sessionizer).
 rex.action{
   name  = "sessionizer",
@@ -98,10 +126,10 @@ rex.bind("cmd+l", "session.previous")
 
 -- Panes
 rex.bind("cmd+z", "pane.zoom")
-rex.bind("ctrl+h", "pane.focus", { direction = "left" })
-rex.bind("ctrl+j", "pane.focus", { direction = "down" })
-rex.bind("ctrl+k", "pane.focus", { direction = "up" })
-rex.bind("ctrl+l", "pane.focus", { direction = "right" })
+rex.bind("ctrl+h", "navigate", { direction = "left" })
+rex.bind("ctrl+j", "navigate", { direction = "down" })
+rex.bind("ctrl+k", "navigate", { direction = "up" })
+rex.bind("ctrl+l", "navigate", { direction = "right" })
 
 -- Tools
 rex.bind("cmd+g", "popup", { command = { "lazygit" } })
