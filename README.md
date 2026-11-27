@@ -75,7 +75,7 @@ To add a CLI tool, add it to `config/.config/mise/config.toml` (not the Brewfile
 
 **Editor** — [Neovim](https://neovim.io) with [LazyVim](https://www.lazyvim.org) framework, language servers, treesitter, formatters, and git integration
 
-**Terminal** — [Ghostty](https://ghostty.org) and the Rex terminal multiplexer with custom keybindings
+**Terminal** — Rex terminal and multiplexer with custom keybindings, sessionizer and popups
 
 **Git** — [delta](https://github.com/dandavison/delta) for diffs, [lazygit](https://github.com/jesseduffield/lazygit) TUI, GPG commit signing, custom hooks
 
@@ -111,7 +111,6 @@ Manual symlinks for apps that use `~/Library/Application Support/`:
 ```
 lazygit/config.yml    -> ~/Library/Application Support/jesseduffield/lazygit/config.yml
 lazydocker/config.yml -> ~/Library/Application Support/jesseduffield/lazydocker/config.yml
-ghostty/config        -> ~/Library/Application Support/com.mitchellh.ghostty/config
 ```
 
 ## Requirements

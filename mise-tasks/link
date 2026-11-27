@@ -13,4 +13,3 @@ link() {
 }
 link lazygit/config.yml "$HOME/Library/Application Support/jesseduffield/lazygit/config.yml"
 link lazydocker/config.yml "$HOME/Library/Application Support/jesseduffield/lazydocker/config.yml"
-link ghostty/config "$HOME/Library/Application Support/com.mitchellh.ghostty/config"

@@ -37,7 +37,6 @@ Three stow packages are used in `mise-tasks/link`:
 Manual symlinks (not stow-managed):
 - `lazygit/config.yml` → `~/Library/Application Support/jesseduffield/lazygit/config.yml`
 - `lazydocker/config.yml` → `~/Library/Application Support/jesseduffield/lazydocker/config.yml`
-- `ghostty/config` → `~/Library/Application Support/com.mitchellh.ghostty/config`
 
 ### Key Directories
 

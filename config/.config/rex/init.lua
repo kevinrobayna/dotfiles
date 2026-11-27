@@ -1,8 +1,6 @@
 -- Rex configuration.
 --
--- The cmd shortcuts below come from the Ghostty config, where they typed
--- tmux prefix sequences; here they call Rex directly. Keys that Rex already
--- binds the same way by default are not repeated:
+-- Keys that Rex already binds the same way by default are not repeated:
 --   cmd+t new tab · cmd+w close pane · cmd+1..9 go to tab · cmd+k sessions
 --   shift+cmd+w close window
 

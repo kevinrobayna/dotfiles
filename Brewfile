@@ -154,8 +154,6 @@ brew "watch"
 brew "watchman"
 
 # Apps
-# GPU-accelerated terminal emulator
-cask "ghostty"
 # Apple TV aerial screensaver
 cask "aerial"
 # Menu bar organizer
