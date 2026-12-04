@@ -65,3 +65,6 @@ Formatting: Lua files use `stylua` (config in `stylua.toml`).
 The `claude/dot-claude/` directory gets stowed to `~/.claude/` and contains:
 - `CLAUDE.md` - Global instructions applied to all projects
 - `skills/` - Custom skill definitions (gh-stack)
+- `hooks/` - Hook and status line scripts referenced from settings
+
+`~/.claude/settings.json` is not managed here: it differs between work and home and this repo is public, so each machine keeps its own untracked copy.

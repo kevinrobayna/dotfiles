@@ -4,7 +4,6 @@ Brewfile.lock.json
 # Claude Code: ignore runtime files, track only config
 claude/dot-claude/*
 !claude/dot-claude/CLAUDE.md
-!claude/dot-claude/settings.json
 !claude/dot-claude/hooks/
 !claude/dot-claude/skills/
 claude/dot-claude/skills/synced/
